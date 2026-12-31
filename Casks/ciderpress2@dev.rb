@@ -30,9 +30,7 @@ cask "ciderpress2@dev" do
   # Link as cp2-dev so this can be installed alongside the stable cask.
   binary "#{appdir}/CiderPress II.app/Contents/MacOS/cp2", target: "cp2-dev"
 
-  # The app is only ad-hoc signed, not notarized, so Gatekeeper refuses to
-  # run it while it carries the quarantine attribute. Homebrew no longer
-  # offers --no-quarantine, so strip the attribute after installing.
+  # Remove the quarantine flag.
   postflight_steps do
     run "/usr/bin/xattr",
         args:           ["-dr", "com.apple.quarantine", "{{appdir}}/CiderPress II.app"],

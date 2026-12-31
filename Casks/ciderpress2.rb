@@ -16,9 +16,7 @@ cask "ciderpress2" do
   # next to its bundled runtime libraries, so link only the executable.
   binary "cp2"
 
-  # The upstream binaries are not signed or notarized, so Gatekeeper refuses
-  # to run them while they carry the quarantine attribute. Homebrew no longer
-  # offers --no-quarantine, so strip the attribute after staging.
+  # Remove the quarantine flag.
   postflight_steps do
     run "/usr/bin/xattr",
         args:           ["-dr", "com.apple.quarantine", "{{staged_path}}"],
